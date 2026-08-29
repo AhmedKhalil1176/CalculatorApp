@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
@@ -60,10 +62,13 @@ fun GreetingPreview() {
 }
 
 @Composable
-fun Display(text: String, modifier: Modifier = Modifier) {
+fun Display(
+    text: String,
+    modifier: Modifier = Modifier) {
     Text(
         modifier = modifier
         .fillMaxWidth()
+        .heightIn(min = 120.dp)
         .padding(16.dp),
         textAlign = TextAlign.End,
         text = text,
@@ -73,7 +78,7 @@ fun Display(text: String, modifier: Modifier = Modifier) {
 @Composable
 fun DisplayPreview(){
     Display(
-        text = "0123"
+        text = "01244447782883783"
     )
 }
 
@@ -86,12 +91,12 @@ fun CalculatorButton (
     Button(
         onClick = onClick,
         modifier = modifier
-            .fillMaxWidth()
             .aspectRatio(1f)
             .padding(4.dp),
+        shape = RoundedCornerShape(4.dp),
         colors = ButtonDefaults.buttonColors(
             containerColor = containerColor,
-            contentColor = Color.Black
+            contentColor = Color.Black,
         )
     ) {
         Text(text = text, fontSize = 24.sp)
@@ -102,32 +107,195 @@ fun CalculatorButton (
 @Composable
 fun CalculatorButtonPreview(){
     CalculatorAppTheme {
-        Row {
+        Column {
+            Row {
+                CalculatorButton(
+                    text = "7",
+                    onClick = {},
+                    modifier =  Modifier.weight(1f),
+                    containerColor = Color(0xFF2196F3)
+                )
+                CalculatorButton(
+                    text ="0123",
+                    onClick = {},
+                    modifier =  Modifier.weight(1f),
+                    containerColor = Color(0xFFCDDC39)
+                )
+                CalculatorButton(
+                    text ="Ahmed",
+                    onClick = {},
+                    modifier =  Modifier.weight(1f),
+                    containerColor = Color(0xFF9C27B0)
+                )
+                CalculatorButton(
+                    text ="1976",
+                    onClick = {},
+                    modifier =  Modifier.weight(1f),
+                    containerColor = Color(0xFFDADAD7)
+                )
+                CalculatorButton(
+                    text ="+",
+                    onClick = {},
+                    modifier =  Modifier.weight(1f),
+                    containerColor = Color(0xFFD7603D)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ButtonGrid (){
+    Column {
+        Row{
             CalculatorButton(
-                text = "7",
+                text ="AC",
                 onClick = {},
-                containerColor = Color(0xFF2196F3)
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFF616161)
             )
             CalculatorButton(
-                text ="0123",
+                text ="⌫",
                 onClick = {},
-                containerColor = Color(0xFFCDDC39)
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFF616161)
             )
             CalculatorButton(
-                text ="Ahmed",
+                text ="%",
                 onClick = {},
-                containerColor = Color(0xFF9C27B0)
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
-                text ="1976",
+                text ="÷",
                 onClick = {},
-                containerColor = Color(0xFFDADAD7)
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFFF9800)
+            )
+        }
+        Row{
+            CalculatorButton(
+                text ="7",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="8",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="9",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="×",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFFF9800)
+            )
+        }
+        Row{
+            CalculatorButton(
+                text ="4",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="5",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="6",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="-",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFFF9800)
+            )
+        }
+        Row{
+            CalculatorButton(
+                text ="1",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="2",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="3",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="+",
                 onClick = {},
-                containerColor = Color(0xFFD7603D)
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFFF9800)
             )
         }
+        Row{
+            CalculatorButton(
+                text ="0",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text =".",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
+                text ="=",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFF2196F3 )
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ButtonGridPreview(){
+    CalculatorAppTheme {
+        ButtonGrid()
+    }
+}
+
+@Composable
+fun CalculatorScreen (){
+    Column (
+        modifier = Modifier.fillMaxSize()
+    ){
+        Display(text = "222233447777777777766654556768955566767788943455667")
+
+        ButtonGrid()
+    }
+}
+@Preview(showBackground = true)
+@Composable
+fun CalculatorScreenPreview(){
+    CalculatorAppTheme{
+        CalculatorScreen()
     }
 }
