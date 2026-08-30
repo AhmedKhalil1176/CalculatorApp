@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -65,14 +66,24 @@ fun GreetingPreview() {
 fun Display(
     text: String,
     modifier: Modifier = Modifier) {
-    Text(
-        modifier = modifier
-        .fillMaxWidth()
-        .heightIn(min = 120.dp)
-        .padding(16.dp),
-        textAlign = TextAlign.End,
-        text = text,
-        fontSize = 48.sp)
+    BoxWithConstraints {
+        val calculatedSize = maxWidth.value / text.length
+        val fontSize = when {
+            calculatedSize > 48f -> 48.sp
+            calculatedSize < 16f -> 16.sp
+            else -> calculatedSize.sp
+        }
+        Text(
+            modifier = modifier
+                .fillMaxWidth()
+                .heightIn(min = 120.dp)
+                .padding(16.dp),
+            textAlign = TextAlign.End,
+            text = text,
+            fontSize = fontSize,
+            maxLines = 1,
+            softWrap = false)
+    }
 }
 @Preview(showBackground = true)
 @Composable
@@ -287,7 +298,7 @@ fun CalculatorScreen (){
     Column (
         modifier = Modifier.fillMaxSize()
     ){
-        Display(text = "222233447777777777766654556768955566767788943455667")
+        Display(text = "5756789394433344355")
 
         ButtonGrid()
     }
