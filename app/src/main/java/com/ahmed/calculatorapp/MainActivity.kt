@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +27,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ahmed.calculatorapp.ui.theme.CalculatorAppTheme
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.rounded.Calculate
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material3.Icon
+import androidx.compose.ui.Alignment
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -264,6 +272,12 @@ fun ButtonGrid (){
         }
         Row{
             CalculatorButton(
+                text ="(  )",
+                onClick = {},
+                modifier =  Modifier.weight(1f),
+                containerColor = Color(0xFFDADADA)
+            )
+            CalculatorButton(
                 text ="0",
                 onClick = {},
                 modifier =  Modifier.weight(1f),
@@ -279,7 +293,7 @@ fun ButtonGrid (){
                 text ="=",
                 onClick = {},
                 modifier =  Modifier.weight(1f),
-                containerColor = Color(0xFF2196F3 )
+                containerColor = Color(0xFF2196F3)
             )
         }
     }
@@ -295,9 +309,32 @@ fun ButtonGridPreview(){
 
 @Composable
 fun CalculatorScreen (){
+
     Column (
         modifier = Modifier.fillMaxSize()
     ){
+        Row (
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ){
+            Row (verticalAlignment = Alignment.CenterVertically){
+                Icon(
+                    Icons.Rounded.Calculate,
+                    "Calculator Icon"
+                )
+                Text(
+                    text = "Calculator",
+                    fontSize = 20.sp,
+                    modifier = Modifier.padding(8.dp)
+                )
+            }
+            IconButton(onClick = {}) {
+                Icon(
+                    Icons.Rounded.History,
+                    "History"
+                )
+            }
+        }
         Display(text = "5756789394433344355")
 
         ButtonGrid()
