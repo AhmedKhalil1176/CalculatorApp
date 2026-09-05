@@ -26,7 +26,7 @@ import com.ahmed.calculatorapp.ui.theme.CalculatorAppTheme
 fun CalculatorScreen (viewModel: CalculatorViewModel = viewModel(), modifier: Modifier = Modifier){
 
     Column (
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize()
     ){
         Row (
             modifier = Modifier.fillMaxWidth(),
