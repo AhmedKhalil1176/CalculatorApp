@@ -45,9 +45,11 @@ class MainActivity : ComponentActivity() {
                     //    name = "Ahmed",
                      //   modifier = Modifier.padding(innerPadding)
                     //)
-                    Display(text = "0",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                   // Display(text = "0",
+                    //    modifier = Modifier.padding(innerPadding)
+                  //  )
+
+                    CalculatorScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -164,7 +166,9 @@ fun CalculatorButtonPreview(){
 }
 
 @Composable
-fun ButtonGrid (){
+fun ButtonGrid (
+    onNumberClick: (String) -> Unit = {}
+){
     Column {
         Row{
             CalculatorButton(
@@ -195,19 +199,19 @@ fun ButtonGrid (){
         Row{
             CalculatorButton(
                 text ="7",
-                onClick = {},
+                onClick = { onNumberClick("7")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="8",
-                onClick = {},
+                onClick = {onNumberClick("8")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="9",
-                onClick = {},
+                onClick = {onNumberClick("9")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
@@ -221,19 +225,19 @@ fun ButtonGrid (){
         Row{
             CalculatorButton(
                 text ="4",
-                onClick = {},
+                onClick = {onNumberClick("4")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="5",
-                onClick = {},
+                onClick = {onNumberClick("5")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="6",
-                onClick = {},
+                onClick = {onNumberClick("6")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
@@ -247,19 +251,19 @@ fun ButtonGrid (){
         Row{
             CalculatorButton(
                 text ="1",
-                onClick = {},
+                onClick = {onNumberClick("1")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="2",
-                onClick = {},
+                onClick = {onNumberClick("2")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text ="3",
-                onClick = {},
+                onClick = {onNumberClick("3")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
@@ -279,13 +283,13 @@ fun ButtonGrid (){
             )
             CalculatorButton(
                 text ="0",
-                onClick = {},
+                onClick = {onNumberClick("0")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
             CalculatorButton(
                 text =".",
-                onClick = {},
+                onClick = {onNumberClick(".")},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )
@@ -304,46 +308,5 @@ fun ButtonGrid (){
 fun ButtonGridPreview(){
     CalculatorAppTheme {
         ButtonGrid()
-    }
-}
-
-@Composable
-fun CalculatorScreen (){
-
-    Column (
-        modifier = Modifier.fillMaxSize()
-    ){
-        Row (
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ){
-            Row (verticalAlignment = Alignment.CenterVertically){
-                Icon(
-                    Icons.Rounded.Calculate,
-                    "Calculator Icon"
-                )
-                Text(
-                    text = "Calculator",
-                    fontSize = 20.sp,
-                    modifier = Modifier.padding(8.dp)
-                )
-            }
-            IconButton(onClick = {}) {
-                Icon(
-                    Icons.Rounded.History,
-                    "History"
-                )
-            }
-        }
-        Display(text = "5756789394433344355")
-
-        ButtonGrid()
-    }
-}
-@Preview(showBackground = true)
-@Composable
-fun CalculatorScreenPreview(){
-    CalculatorAppTheme{
-        CalculatorScreen()
     }
 }
