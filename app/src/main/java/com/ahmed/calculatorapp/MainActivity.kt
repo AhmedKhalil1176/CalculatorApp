@@ -49,7 +49,8 @@ class MainActivity : ComponentActivity() {
                     //    modifier = Modifier.padding(innerPadding)
                   //  )
 
-                    CalculatorScreen(modifier = Modifier.padding(innerPadding))
+                    CalculatorScreen(
+                        modifier = Modifier.padding(innerPadding))
                 }
             }
         }

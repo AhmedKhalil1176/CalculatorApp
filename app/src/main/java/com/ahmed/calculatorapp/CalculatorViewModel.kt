@@ -1,5 +1,6 @@
 package com.ahmed.calculatorapp
 
+import android.util.StateSet.NOTHING
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,10 +11,38 @@ class CalculatorViewModel : ViewModel() {
         private set
 
     fun onNumberClick(number : String){
+        when{
+            number == "." && displayValue.contains(".") -> Unit
+
+            number == "." && displayValue == "0" -> {
+                displayValue = "0."
+            }
+            number == "." && displayValue != "0" -> {
+                displayValue += "."
+            }
+            number == "0" && displayValue == "0" -> Unit
+
+            number == "0" && displayValue != "0" ->{
+                displayValue += number
+            }
+            number != "." && number != "0" && displayValue == "0" -> {
+                displayValue = number
+            }
+            number != "." && number != "0" && displayValue != "0" -> {
+                displayValue += number
+            }
+            else -> {
+                displayValue += number
+            }
+        }
+
+        /*
         if (displayValue == "0"){
             displayValue = number
         } else{
             displayValue += number
         }
+
+         */
     }
 }
