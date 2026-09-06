@@ -55,4 +55,12 @@ class CalculatorViewModel : ViewModel() {
         currentOperation = null
         isNewOperation = false
     }
+
+    fun onBackspaceClick(){
+        displayValue = if (displayValue.length > 1){
+            displayValue.dropLast(1)
+        } else{
+            "0"
+        }
+    }
 }
