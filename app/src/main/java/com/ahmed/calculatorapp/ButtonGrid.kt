@@ -15,7 +15,8 @@ fun ButtonGrid (
     onClearClick: () -> Unit = {},
     onBackspaceClick: () -> Unit = {},
     onOperationClick: (String) -> Unit = {},
-    onEqualsClick: () -> Unit = {}
+    onEqualsClick: () -> Unit = {},
+    onPercentageClick: () -> Unit = {}
 ){
     Column {
         Row{
@@ -33,7 +34,7 @@ fun ButtonGrid (
             )
             CalculatorButton(
                 text ="%",
-                onClick = {},
+                onClick = {onPercentageClick()},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFFDADADA)
             )

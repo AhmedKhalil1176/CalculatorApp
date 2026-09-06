@@ -69,21 +69,13 @@ class CalculatorViewModel : ViewModel() {
         }
     }
 
-    fun onOperationClick(operation: String){
-        firstOperand = displayValue
-        currentOperation = operation
-        isNewOperation = true
-    }
-
-    fun onEqualsClick() {
-        if (firstOperand.isEmpty() || currentOperation == null) return
-
+    private fun calculateAndDisplay(){
         val first = firstOperand.toDouble()
         val second = displayValue.toDouble()
         val result: Double = when (currentOperation) {
             "+" -> first + second
             "-" -> first - second
-            "x" -> first * second
+            "×" -> first * second
             "÷" -> first / second
             else -> 0.0
         }
@@ -99,10 +91,29 @@ class CalculatorViewModel : ViewModel() {
         } else {
             result.toString()
         }
+    }
 
+    fun onOperationClick(operation: String) {
+        if (firstOperand.isNotEmpty() && currentOperation != null && !isNewOperation) {
+            calculateAndDisplay()
+        }
+        firstOperand = displayValue
+        currentOperation = operation
+        isNewOperation = true
+    }
+
+    fun onEqualsClick() {
+        if (firstOperand.isEmpty() || currentOperation == null) return
+        calculateAndDisplay()
         firstOperand = ""
         currentOperation = null
         isNewOperation = true
     }
 
+    fun onPercentageClick (){
+        val value = displayValue.toDoubleOrNull() ?: return
+        val result = value / 100.0
+        displayValue = result.toString()
+        isNewOperation = true
+    }
 }

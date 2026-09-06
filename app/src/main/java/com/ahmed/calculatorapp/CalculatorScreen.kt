@@ -57,7 +57,8 @@ fun CalculatorScreen (viewModel: CalculatorViewModel = viewModel(), modifier: Mo
             onClearClick = { viewModel.onClearClick() },
             onBackspaceClick = { viewModel.onBackspaceClick()},
             onOperationClick = { viewModel.onOperationClick(it)},
-            onEqualsClick = { viewModel.onEqualsClick() }
+            onEqualsClick = { viewModel.onEqualsClick() },
+            onPercentageClick = { viewModel.onPercentageClick() }
         )
     }
 }
