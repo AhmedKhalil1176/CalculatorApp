@@ -168,13 +168,14 @@ fun CalculatorButtonPreview(){
 
 @Composable
 fun ButtonGrid (
-    onNumberClick: (String) -> Unit = {}
+    onNumberClick: (String) -> Unit = {},
+    onClearClick: () -> Unit = {}
 ){
     Column {
         Row{
             CalculatorButton(
                 text ="AC",
-                onClick = {},
+                onClick = {onClearClick()},
                 modifier =  Modifier.weight(1f),
                 containerColor = Color(0xFF616161)
             )

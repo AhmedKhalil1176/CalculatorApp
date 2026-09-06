@@ -53,9 +53,8 @@ fun CalculatorScreen (viewModel: CalculatorViewModel = viewModel(), modifier: Mo
         Display(text = viewModel.displayValue)
 
         ButtonGrid(
-            onNumberClick = {
-                viewModel.onNumberClick(it)
-            }
+            onNumberClick = { viewModel.onNumberClick(it) },
+            onClearClick = { viewModel.onClearClick() }
         )
     }
 }

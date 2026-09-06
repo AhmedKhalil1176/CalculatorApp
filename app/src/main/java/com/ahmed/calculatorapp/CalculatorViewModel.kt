@@ -7,6 +7,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 
 class CalculatorViewModel : ViewModel() {
+    private var firstOperand = ""
+    private var currentOperation : String? = null
+    private var isNewOperation = false
     var displayValue by mutableStateOf("0")
         private set
 
@@ -44,5 +47,12 @@ class CalculatorViewModel : ViewModel() {
         }
 
          */
+    }
+
+    fun onClearClick(){
+        displayValue = "0"
+        firstOperand = ""
+        currentOperation = null
+        isNewOperation = false
     }
 }
