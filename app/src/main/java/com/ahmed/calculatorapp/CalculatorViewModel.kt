@@ -14,6 +14,11 @@ class CalculatorViewModel : ViewModel() {
         private set
 
     fun onNumberClick(number : String){
+        if (isNewOperation) {
+            displayValue = number
+            isNewOperation = false
+            return
+        }
         when{
             number == "." && displayValue.contains(".") -> Unit
 
@@ -63,4 +68,41 @@ class CalculatorViewModel : ViewModel() {
             "0"
         }
     }
+
+    fun onOperationClick(operation: String){
+        firstOperand = displayValue
+        currentOperation = operation
+        isNewOperation = true
+    }
+
+    fun onEqualsClick() {
+        if (firstOperand.isEmpty() || currentOperation == null) return
+
+        val first = firstOperand.toDouble()
+        val second = displayValue.toDouble()
+        val result: Double = when (currentOperation) {
+            "+" -> first + second
+            "-" -> first - second
+            "x" -> first * second
+            "÷" -> first / second
+            else -> 0.0
+        }
+        if (currentOperation == "÷" && second == 0.0) {
+            displayValue = "Error"
+            firstOperand = ""
+            currentOperation = null
+            isNewOperation = true
+            return
+        }
+        displayValue = if (result % 1.0 == 0.0) {
+            result.toInt().toString()
+        } else {
+            result.toString()
+        }
+
+        firstOperand = ""
+        currentOperation = null
+        isNewOperation = true
+    }
+
 }
